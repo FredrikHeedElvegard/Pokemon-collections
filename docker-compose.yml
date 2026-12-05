@@ -29,5 +29,17 @@ services:
     ports:
       - "3000:80"
 
+  ind-api-mvc:
+    container_name: pokemon-api
+    build:
+      context: ./ind-api-mvc
+    ports:
+      - "5000:8080"
+    environment:
+      DB_CONNECTION_STRING: ${DB_CONNECTION_STRING}
+    depends_on:
+      mssql-db:
+        condition: service_healthy
+
 volumes:
   mssql-data:
