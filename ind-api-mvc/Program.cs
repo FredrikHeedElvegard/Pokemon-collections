@@ -1,5 +1,7 @@
 
+using ind_api_mvc;
 using ind_api_mvc.Controllers.Data;
+using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,6 +10,9 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddOpenApi();
 builder.Services.AddSingleton<Repo>();
 builder.Services.AddSingleton<HttpClient>();
+
+builder.Services.AddDbContext<CollectionContext>(options =>
+    options.UseSqlServer(builder.Configuration["DB_CONNECTION_STRING"]));
 
 builder.Services.AddCors(options =>
 {
