@@ -1,7 +1,9 @@
 using ind_api_mvc.Controllers.Data;
 using ind_api_mvc.Controllers.Dtos;
+using ind_api_mvc.Models;
 using ind_api_mvc.Models.External;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ActionConstraints;
 
 namespace ind_api_mvc.Controllers
 {
@@ -19,18 +21,17 @@ namespace ind_api_mvc.Controllers
         }
 
 
-        [HttpPost("{id}")]
-        public async Task<ActionResult<CollectedCardResponse>> PostCard(string id, PatchValues patchValues)
+        [HttpPost]
+        public async Task<IActionResult> PostCard(CollectedCardPost post)
         {
 
-            /*  TcgdexCard card = await tcgdexClient.GetFromJsonAsync<TcgdexCard>($"https://api.tcgdex.net/v2/en/cards/{id}");
+            TcgdexCard card = await tcgdexClient.GetFromJsonAsync<TcgdexCard>($"https://api.tcgdex.net/v2/en/cards/{id}");
 
-             var collectedCard = new CollectedCardResponse(new StaticValues(card.Name, card.Image), patchValues);
+            CollectedCard? collectedCard = await repo.AddCollectedCard(post, card);
+            if (collectedCard == null)
+                return Problem();
 
-             repo.Add(collectedCard);
-
-             return CreatedAtAction("Somehting", collectedCard); */
-            throw new NotImplementedException();
+            return Created();
         }
 
         [HttpDelete("{id}")]
