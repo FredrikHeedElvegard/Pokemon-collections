@@ -8,7 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
 builder.Services.AddOpenApi();
-builder.Services.AddSingleton<Repo>();
+builder.Services.AddScoped<Repo>();
 builder.Services.AddSingleton<HttpClient>();
 
 builder.Services.AddDbContext<CollectionContext>(options =>
