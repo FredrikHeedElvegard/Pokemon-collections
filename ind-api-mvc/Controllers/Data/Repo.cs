@@ -1,6 +1,7 @@
 using System;
 using ind_api_mvc.Controllers.Dtos;
 using ind_api_mvc.Models;
+using ind_api_mvc.Models.External;
 using Microsoft.EntityFrameworkCore;
 
 namespace ind_api_mvc.Controllers.Data;
@@ -13,31 +14,37 @@ public class Repo
         _db = context;
     }
 
-    public async Task<CollectedCard?> AddCollectedCard(CollectedCardPost post)
+    public async Task<CollectedCard?> AddCollectedCard(CollectedCardPost post, TcgdexCard cardInfo)
     {
-        var collection = await _db.Collections.FindAsync(post.collectionId);
+        var collection = await _db.Collections.FindAsync(post.CollectionId);
         if (collection == null)
             return null;
 
-        Card? card = await _db.Cards.FindAsync(post.cardId);
+        Card? card = await _db.Cards.FindAsync(cardInfo.Id);
         if (card == null)
         {
-            var card = new Card { Id = post.cardId, };
-            Set? set = await _db.Sets.FindAsync(post.setId);
+            Set? set = await _db.Sets.FindAsync(cardInfo.Set.Id);
             if (set == null)
             {
-                var newSet = new Set { ID = post.setId, Name = post.setId };
-                newSet.Cards
-                _db.Sets.Add();
+                set = new Set { ID = cardInfo.Set.Id, Name = cardInfo.Set.Name };
+                _db.Sets.Add(set);
             }
-
-
+            card = new Card { Id = cardInfo.Id, Name = cardInfo.Name, ImgUrl = cardInfo.Image, Set = set };
+            _db.Cards.Add(card);
         }
+
+        var collectedCard = new CollectedCard
+        {
+            Card = card,
+            Collection = collection,
+            Acquired = post.aqcuired,
+            Condition = post.condition
+        };
 
         collection.CollectedCards.Add(collectedCard);
 
         await _db.SaveChangesAsync();
-        return true;
+        return collectedCard;
     }
 
     public void RemoveAt(int id)
