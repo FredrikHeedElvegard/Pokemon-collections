@@ -17,6 +17,7 @@ public class HomeController : Controller
 
     public IActionResult Index()
     {
-        return View(repo.cards);
+        throw new NotImplementedException();
+        return View(null);
     }
 }

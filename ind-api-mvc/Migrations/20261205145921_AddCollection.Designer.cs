@@ -11,7 +11,7 @@ using ind_api_mvc;
 namespace ind_api_mvc.Migrations
 {
     [DbContext(typeof(CollectionContext))]
-    [Migration("20261205142437_AddCollection")]
+    [Migration("20261205145921_AddCollection")]
     partial class AddCollection
     {
         /// <inheritdoc />
@@ -131,7 +131,7 @@ namespace ind_api_mvc.Migrations
                         .IsRequired();
 
                     b.HasOne("ind_api_mvc.Models.Collection", "Collection")
-                        .WithMany("Sets")
+                        .WithMany("CollectedCards")
                         .HasForeignKey("CollectionID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -148,7 +148,7 @@ namespace ind_api_mvc.Migrations
 
             modelBuilder.Entity("ind_api_mvc.Models.Collection", b =>
                 {
-                    b.Navigation("Sets");
+                    b.Navigation("CollectedCards");
                 });
 
             modelBuilder.Entity("ind_api_mvc.Models.Set", b =>
