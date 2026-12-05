@@ -61,6 +61,9 @@ namespace ind_api_mvc.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<int?>("CollectionId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Condition")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -69,7 +72,26 @@ namespace ind_api_mvc.Migrations
 
                     b.HasIndex("CardId");
 
+                    b.HasIndex("CollectionId");
+
                     b.ToTable("CollectedCards");
+                });
+
+            modelBuilder.Entity("ind_api_mvc.Models.Collection", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("UserName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Collections");
                 });
 
             modelBuilder.Entity("ind_api_mvc.Models.Set", b =>
@@ -105,12 +127,21 @@ namespace ind_api_mvc.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("ind_api_mvc.Models.Collection", null)
+                        .WithMany("Sets")
+                        .HasForeignKey("CollectionId");
+
                     b.Navigation("Card");
                 });
 
             modelBuilder.Entity("ind_api_mvc.Models.Card", b =>
                 {
                     b.Navigation("CollectedCards");
+                });
+
+            modelBuilder.Entity("ind_api_mvc.Models.Collection", b =>
+                {
+                    b.Navigation("Sets");
                 });
 
             modelBuilder.Entity("ind_api_mvc.Models.Set", b =>
