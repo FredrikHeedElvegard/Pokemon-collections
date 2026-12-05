@@ -11,10 +11,11 @@ namespace ind_api_mvc.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.AddColumn<int>(
-                name: "CollectionId",
+                name: "CollectionID",
                 table: "CollectedCards",
                 type: "int",
-                nullable: true);
+                nullable: false,
+                defaultValue: 0);
 
             migrationBuilder.CreateTable(
                 name: "Collections",
@@ -30,34 +31,35 @@ namespace ind_api_mvc.Migrations
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_CollectedCards_CollectionId",
+                name: "IX_CollectedCards_CollectionID",
                 table: "CollectedCards",
-                column: "CollectionId");
+                column: "CollectionID");
 
             migrationBuilder.AddForeignKey(
-                name: "FK_CollectedCards_Collections_CollectionId",
+                name: "FK_CollectedCards_Collections_CollectionID",
                 table: "CollectedCards",
-                column: "CollectionId",
+                column: "CollectionID",
                 principalTable: "Collections",
-                principalColumn: "Id");
+                principalColumn: "Id",
+                onDelete: ReferentialAction.Cascade);
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropForeignKey(
-                name: "FK_CollectedCards_Collections_CollectionId",
+                name: "FK_CollectedCards_Collections_CollectionID",
                 table: "CollectedCards");
 
             migrationBuilder.DropTable(
                 name: "Collections");
 
             migrationBuilder.DropIndex(
-                name: "IX_CollectedCards_CollectionId",
+                name: "IX_CollectedCards_CollectionID",
                 table: "CollectedCards");
 
             migrationBuilder.DropColumn(
-                name: "CollectionId",
+                name: "CollectionID",
                 table: "CollectedCards");
         }
     }

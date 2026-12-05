@@ -9,4 +9,7 @@ public class CollectedCard
     public string Acquired { get; set; }
     public Card Card { get; set; }
     public string CardId { get; set; }
+
+    public Collection Collection { get; set; }
+    public int CollectionID { get; set; }
 }
