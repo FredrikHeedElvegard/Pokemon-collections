@@ -12,7 +12,7 @@ builder.Services.AddSingleton<HttpClient>();
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("frontend", policy =>
-        policy.WithOrigins("http://localhost:5173")
+        policy.WithOrigins(builder.Configuration["FRONTEND_URL"])
               .AllowAnyHeader()
               .AllowAnyMethod());
 });
