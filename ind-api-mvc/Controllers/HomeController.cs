@@ -1,24 +1,22 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using ind_api_mvc.Models;
+using ind_api_mvc.Controllers.Data;
 
 namespace ind_api_mvc.Controllers;
 
 public class HomeController : Controller
 {
+
+    readonly Repo repo;
+
+    public HomeController(Repo repo)
+    {
+        this.repo = repo;
+    }
+
     public IActionResult Index()
     {
-        return View();
-    }
-
-    public IActionResult Privacy()
-    {
-        return View();
-    }
-
-    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-    public IActionResult Error()
-    {
-        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        return View(repo.cards);
     }
 }
