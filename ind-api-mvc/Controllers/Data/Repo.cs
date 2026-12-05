@@ -6,6 +6,12 @@ namespace ind_api_mvc.Controllers.Data;
 
 public class Repo
 {
+    private readonly CollectionContext _context;
+    public Repo(CollectionContext context)
+    {
+        _context = context;
+    }
+
     public List<CollectedCardResponse> cards { get; set; } = new();
 
     public void Add(CollectedCardResponse card)
