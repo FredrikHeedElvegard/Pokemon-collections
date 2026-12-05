@@ -13,12 +13,21 @@ public class Repo
         _db = context;
     }
 
-    public async Task<bool> AddCard(int collectionId, CollectedCard card)
+    public async Task<CollectedCard?> AddCollectedCard(CollectedCardPost post)
     {
-        var collection = await _db.Collections.FirstOrDefaultAsync(c => c.Id == collectionId);
+        var collection = await _db.Collections.FindAsync(collectionId);
         if (collection == null)
-            return false;
+            return null;
 
+        Card? card = await _db.Cards.FindAsync(post.cardId);
+        if (card == null)
+        {
+
+        }
+
+        collection.CollectedCards.Add(collectedCard);
+
+        await _db.SaveChangesAsync();
         return true;
     }
 
