@@ -22,7 +22,16 @@ public class Repo
         Card? card = await _db.Cards.FindAsync(post.cardId);
         if (card == null)
         {
-            Set? set = await _db.Sets.FindAsync();
+            var card = new Card { Id = post.cardId, };
+            Set? set = await _db.Sets.FindAsync(post.setId);
+            if (set == null)
+            {
+                var newSet = new Set { ID = post.setId, Name = post.setId };
+                newSet.Cards
+                _db.Sets.Add();
+            }
+
+
         }
 
         collection.CollectedCards.Add(collectedCard);

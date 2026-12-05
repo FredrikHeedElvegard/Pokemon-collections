@@ -22,6 +22,7 @@ namespace ind_api_mvc.Controllers
         [HttpPost("{id}")]
         public async Task<ActionResult<CollectedCardResponse>> PostCard(string id, PatchValues patchValues)
         {
+
             /*  TcgdexCard card = await tcgdexClient.GetFromJsonAsync<TcgdexCard>($"https://api.tcgdex.net/v2/en/cards/{id}");
 
              var collectedCard = new CollectedCardResponse(new StaticValues(card.Name, card.Image), patchValues);
