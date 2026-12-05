@@ -40,7 +40,6 @@ namespace ind_api_mvc.Controllers
             if (idNumber < 0 || idNumber >= repo.cards.Count)
                 return NotFound();
 
-
             repo.RemoveAt(idNumber);
 
             return NoContent();
@@ -60,8 +59,5 @@ namespace ind_api_mvc.Controllers
             return Ok(updatedCard);
         }
     }
-
-
-
 
 }
