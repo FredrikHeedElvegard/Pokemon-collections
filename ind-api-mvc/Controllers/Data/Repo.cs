@@ -49,8 +49,8 @@ public class Repo
         {
             Card = card,
             Collection = collection,
-            Acquired = post.aqcuired,
-            Condition = post.condition
+            Acquired = post.Acquired,
+            Condition = post.Condition
         };
 
         collection.CollectedCards.Add(collectedCard);

@@ -1,5 +1,5 @@
 ﻿@using ind_api_mvc.Controllers.Dtos
-@model List<CollectedCard>
+@model List<CollectedCardListItem>
 
 @{
     ViewData["Title"] = "Home Page";
@@ -15,14 +15,14 @@
 <ul>
 @foreach(var card in Model)
     {
-        string imageURL = card.Card.ImgUrl + "/high.webp";
+        //string imageURL = card.Card.ImgUrl + "/high.webp";
     <li class= "CollectedCard">
         <ul>
-            <li>Name: @card.Card.Name</li>
-            <li>Condition : @card.Condition</li>
-            <li>Aquired: @card.Acquired</li>
+            <li>Name: @card.cardName</li>
+            <li>Condition : @card.condition</li>
+            <li>User: @card.collectionUser</li>
         </ul>
-        <img src="@imageURL">
+        @* <img src="@imageURL"> *@
     </li>
 }
 </ul>

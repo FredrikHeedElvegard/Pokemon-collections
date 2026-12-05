@@ -90,12 +90,14 @@ function DisplayForm(id: string): HTMLElement {
 }
 
 function addToCollection(id: string, condition: string, aquired: string) {
-  fetch(`${import.meta.env.VITE_API_URL}Collections/${id}`, {
+  fetch(`${import.meta.env.VITE_API_URL}Collections`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      condition: condition,
+      collectionId: 1,
       acquired: aquired,
+      condition: condition,
+      cardId: id,
     }),
   });
 }

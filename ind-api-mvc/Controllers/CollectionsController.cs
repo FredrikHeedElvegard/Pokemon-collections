@@ -26,7 +26,7 @@ namespace ind_api_mvc.Controllers
         {
 
             TcgdexCard? card = await tcgdexClient
-            .GetFromJsonAsync<TcgdexCard>($"https://api.tcgdex.net/v2/en/cards/{post.cardId}");
+            .GetFromJsonAsync<TcgdexCard>($"https://api.tcgdex.net/v2/en/cards/{post.CardId}");
             if (card == null)
                 return NotFound();
 
