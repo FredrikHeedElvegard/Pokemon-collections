@@ -6,9 +6,9 @@ namespace ind_api_mvc.Controllers.Data;
 
 public class Repo
 {
-    public List<CollectedCard> cards { get; set; } = new();
+    public List<CollectedCardResponse> cards { get; set; } = new();
 
-    public void Add(CollectedCard card)
+    public void Add(CollectedCardResponse card)
     {
         cards.Add(card);
         for (int i = 0; i < cards.Count; i++)
@@ -27,13 +27,13 @@ public class Repo
         }
     }
 
-    public CollectedCard UpdateCard(int id, PatchValues patchValues)
+    public CollectedCardResponse UpdateCard(int id, PatchValues patchValues)
     {
         var cardToUpdate = cards[id];
 
         var staticValues = cardToUpdate.StaticValues;
 
-        cards[id] = new CollectedCard(staticValues, patchValues);
+        cards[id] = new CollectedCardResponse(staticValues, patchValues);
         for (int i = 0; i < cards.Count; i++)
         {
             cards[i].Id = i;
