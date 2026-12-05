@@ -1,6 +1,4 @@
 import "./style.css";
-import { TestImages } from "./TestFiles/ImageTest";
-import { APITest1, APITest2 } from "./TestFiles/ApiTest";
 import { GetCards } from "./LogicFiles/GetCards";
 import type { CardBrief } from "./LogicFiles/GetCards";
 import { DisplayCards } from "./LogicFiles/DisplayCards.ts";
