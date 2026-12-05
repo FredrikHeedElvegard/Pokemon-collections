@@ -17,8 +17,8 @@ public class HomeController : Controller
 
     public async Task<IActionResult> Index()
     {
+        var collectedCards = await repo.GetAllCollectedCards();
 
-
-        return View(null);
+        return View(collectedCards);
     }
 }
