@@ -14,6 +14,18 @@ public class Repo
         _db = context;
     }
 
+    public async Task<List<CollectedCardListItem>> GetAllCollectedCards()
+    {
+        var collections = await _db.Collections.Include(c => c.CollectedCards).ToListAsync();
+        var list = new List<CollectedCardListItem>();
+        foreach (var collection in collections)
+        {
+            foreach (var collectedCard in collection.CollectedCards)
+                list.Add(new CollectedCardListItem(collection.UserName, collectedCard.CardId, "?", collectedCard.Condition));
+        }
+        return list;
+    }
+
     public async Task<CollectedCard?> AddCollectedCard(CollectedCardPost post, TcgdexCard cardInfo)
     {
         var collection = await _db.Collections.FindAsync(post.CollectionId);
@@ -57,21 +69,21 @@ public class Repo
         } */
     }
 
-    public CollectedCardResponse UpdateCard(int id, PatchValues patchValues)
-    {
-        /*  var cardToUpdate = cards[id];
+    /*    public CollectedCardResponse UpdateCard(int id, PatchValues patchValues)
+       {
+            var cardToUpdate = cards[id];
 
-         var staticValues = cardToUpdate.StaticValues;
+            var staticValues = cardToUpdate.StaticValues;
 
-         cards[id] = new CollectedCardResponse(staticValues, patchValues);
-         for (int i = 0; i < cards.Count; i++)
-         {
-             cards[i].Id = i;
-         }
+            cards[id] = new CollectedCardResponse(staticValues, patchValues);
+            for (int i = 0; i < cards.Count; i++)
+            {
+                cards[i].Id = i;
+            }
 
-         return cards[id]; */
+            return cards[id];
 
-        return null;
-    }
+           return null;
+       } */
 
 }

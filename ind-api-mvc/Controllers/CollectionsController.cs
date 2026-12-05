@@ -25,11 +25,14 @@ namespace ind_api_mvc.Controllers
         public async Task<IActionResult> PostCard(CollectedCardPost post)
         {
 
-            TcgdexCard card = await tcgdexClient.GetFromJsonAsync<TcgdexCard>($"https://api.tcgdex.net/v2/en/cards/{post.cardId}");
+            TcgdexCard? card = await tcgdexClient
+            .GetFromJsonAsync<TcgdexCard>($"https://api.tcgdex.net/v2/en/cards/{post.cardId}");
+            if (card == null)
+                return NotFound();
 
             CollectedCard? collectedCard = await repo.AddCollectedCard(post, card);
             if (collectedCard == null)
-                return Problem();
+                return NotFound();
 
             return Created();
         }
@@ -49,20 +52,20 @@ namespace ind_api_mvc.Controllers
             throw new NotImplementedException();
         }
 
-        [HttpPatch("{id}")]
-        public ActionResult<CollectedCardResponse> PatchCard(string id, PatchValues patchValues)
-        {
-            /*  if (!int.TryParse(id, out int idNumber))
-                 return NotFound();
+        /*     [HttpPatch("{id}")]
+            public ActionResult<CollectedCardResponse> PatchCard(string id, PatchValues patchValues)
+            {
+                 if (!int.TryParse(id, out int idNumber))
+                     return NotFound();
 
-             if (idNumber < 0 || idNumber >= repo.cards.Count)
-                 return NotFound();
+                 if (idNumber < 0 || idNumber >= repo.cards.Count)
+                     return NotFound();
 
-             var updatedCard = repo.UpdateCard(idNumber, patchValues);
+                 var updatedCard = repo.UpdateCard(idNumber, patchValues);
 
-             return Ok(updatedCard); */
-            throw new NotImplementedException();
-        }
+                 return Ok(updatedCard);
+                throw new NotImplementedException();
+            } */
     }
 
 }

@@ -4,7 +4,9 @@ using System.Data.SqlTypes;
 namespace ind_api_mvc.Controllers.Dtos;
 
 
-public record StaticValues(string Name, string ImgUrl);
+public record CollectedCardListItem(string collectionUser, string cardName, string nameOfSet, string condition);
+
+/* public record StaticValues(string Name, string ImgUrl);
 
 public record PatchValues(string Condition, string Acquired);
 
@@ -19,5 +21,5 @@ public class CollectedCardResponse
         StaticValues = staticValues;
         PatchValues = patchValues;
     }
-}
+} */
 
