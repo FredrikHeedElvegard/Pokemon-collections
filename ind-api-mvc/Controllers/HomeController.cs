@@ -15,9 +15,10 @@ public class HomeController : Controller
         this.repo = repo;
     }
 
-    public IActionResult Index()
+    public async Task<IActionResult> Index()
     {
-        throw new NotImplementedException();
+
+
         return View(null);
     }
 }

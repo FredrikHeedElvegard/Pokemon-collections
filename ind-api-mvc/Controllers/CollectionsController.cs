@@ -25,7 +25,7 @@ namespace ind_api_mvc.Controllers
         public async Task<IActionResult> PostCard(CollectedCardPost post)
         {
 
-            TcgdexCard card = await tcgdexClient.GetFromJsonAsync<TcgdexCard>($"https://api.tcgdex.net/v2/en/cards/{id}");
+            TcgdexCard card = await tcgdexClient.GetFromJsonAsync<TcgdexCard>($"https://api.tcgdex.net/v2/en/cards/{post.cardId}");
 
             CollectedCard? collectedCard = await repo.AddCollectedCard(post, card);
             if (collectedCard == null)
