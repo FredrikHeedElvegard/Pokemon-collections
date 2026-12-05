@@ -15,14 +15,14 @@ public class Repo
 
     public async Task<CollectedCard?> AddCollectedCard(CollectedCardPost post)
     {
-        var collection = await _db.Collections.FindAsync(collectionId);
+        var collection = await _db.Collections.FindAsync(post.collectionId);
         if (collection == null)
             return null;
 
         Card? card = await _db.Cards.FindAsync(post.cardId);
         if (card == null)
         {
-
+            Set? set = await _db.Sets.FindAsync();
         }
 
         collection.CollectedCards.Add(collectedCard);
