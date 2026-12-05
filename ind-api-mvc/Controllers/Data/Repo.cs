@@ -1,4 +1,5 @@
 using System;
+using ind_api_mvc.Controllers.Dtos;
 using ind_api_mvc.Models;
 
 namespace ind_api_mvc.Controllers.Data;
@@ -9,11 +10,11 @@ public class Repo
 
     public void Add(CollectedCard card)
     {
-          cards.Add(card);
-            for (int i = 0; i < cards.Count; i++)
-            {
-                cards[i].Id= i;
-            }
+        cards.Add(card);
+        for (int i = 0; i < cards.Count; i++)
+        {
+            cards[i].Id = i;
+        }
     }
 
     public void RemoveAt(int id)
@@ -25,7 +26,7 @@ public class Repo
             cards[i].Id = i;
         }
     }
-    
+
     public CollectedCard UpdateCard(int id, PatchValues patchValues)
     {
         var cardToUpdate = cards[id];

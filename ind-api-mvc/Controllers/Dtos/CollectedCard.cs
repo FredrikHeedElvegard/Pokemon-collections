@@ -1,7 +1,7 @@
 using System;
 using System.Data.SqlTypes;
 
-namespace ind_api_mvc.Models;
+namespace ind_api_mvc.Controllers.Dtos;
 
 
 public record StaticValues(string Name, string ImgUrl);

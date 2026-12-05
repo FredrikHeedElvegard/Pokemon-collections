@@ -1,8 +1,6 @@
-using System.Runtime.CompilerServices;
 using ind_api_mvc.Controllers.Data;
-using ind_api_mvc.Models;
+using ind_api_mvc.Controllers.Dtos;
 using ind_api_mvc.Models.External;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ind_api_mvc.Controllers
@@ -51,7 +49,7 @@ namespace ind_api_mvc.Controllers
         [HttpPatch("{id}")]
         public ActionResult<CollectedCard> PatchCard(string id, PatchValues patchValues)
         {
-                 if (!int.TryParse(id, out int idNumber))
+            if (!int.TryParse(id, out int idNumber))
                 return NotFound();
 
             if (idNumber < 0 || idNumber >= repo.cards.Count)
@@ -62,8 +60,8 @@ namespace ind_api_mvc.Controllers
             return Ok(updatedCard);
         }
     }
-    
 
 
-    
+
+
 }
