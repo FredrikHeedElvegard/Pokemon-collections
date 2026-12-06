@@ -1,6 +1,7 @@
 
 using ind_api_mvc;
 using ind_api_mvc.Controllers.Data;
+using ind_api_mvc.Models;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 
@@ -24,6 +25,19 @@ builder.Services.AddCors(options =>
 
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<CollectionContext>();
+
+    await db.Database.MigrateAsync();
+
+    if (!await db.Collections.AnyAsync())
+    {
+        db.Collections.Add(new Collection { UserName = "Ash" });
+        await db.SaveChangesAsync();
+    }
+}
 
 if (!app.Environment.IsDevelopment())
 {

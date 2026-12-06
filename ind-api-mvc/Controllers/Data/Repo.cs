@@ -28,7 +28,7 @@ public class Repo
 
     public async Task<CollectedCard?> AddCollectedCard(CollectedCardPost post, TcgdexCard cardInfo)
     {
-        var collection = await _db.Collections.FindAsync(post.CollectionId);
+        var collection = await _db.Collections.Include(c => c.CollectedCards).FirstOrDefaultAsync(c => c.Id == post.CollectionId);
         if (collection == null)
             return null;
 
