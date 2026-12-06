@@ -36,18 +36,20 @@ body {
   padding-left: 8px;
 }
 
-.gallery {
-}
-
 .Selected {
   background-color: rgba(78, 158, 127, 0.355);
 }
 
+.cardAndInfo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
 .card {
-  border: 2px solid black;
   width: 300px;
-  margin: 20px auto;
-  padding: 0px;
 }
 
 @media screen and (width >= 700px) {
