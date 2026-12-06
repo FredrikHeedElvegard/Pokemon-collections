@@ -6,8 +6,8 @@ export const NavBar = () => {
     <>
       <div>
         <Link to="/">HOME</Link>
-        <Link to="/login">GitHub</Link>
-        <Link to="/createAccount">Search</Link>
+        <Link to="/login">Login</Link>
+        <Link to="/createAccount">Create account</Link>
       </div>
       <TanStackRouterDevtools />
     </>

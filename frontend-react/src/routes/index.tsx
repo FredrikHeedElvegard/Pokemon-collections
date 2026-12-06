@@ -18,7 +18,12 @@ function Index() {
   return (
     <div className="top-level-container">
       <Form />
-      <Gallery isLoading={isLoading} isError={isError} isPending={isPending} />
+      <Gallery
+        cards={data!}
+        isLoading={isLoading}
+        isError={isError}
+        isPending={isPending}
+      />
     </div>
   );
 }

@@ -1,8 +1,13 @@
+import type { Card } from "../types";
+import { PokemonCard } from "./PokemonCard";
+
 export const Gallery = ({
+  cards,
   isLoading,
   isError,
   isPending,
 }: {
+  cards: Card[];
   isLoading: boolean;
   isError: boolean;
   isPending: boolean;
@@ -13,5 +18,12 @@ export const Gallery = ({
 
   const handleClick = () => {};
 
-  return <div>THIS IS GALLERY</div>;
+  return (
+    <div>
+      <h1>Gallery</h1>
+      {cards.map((c) => (
+        <PokemonCard key={c.id} card={c} />
+      ))}
+    </div>
+  );
 };
