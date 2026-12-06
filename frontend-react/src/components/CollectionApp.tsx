@@ -1,3 +1,3 @@
 export const CollectionApp = () => {
-  return <div className="top-level-container"></div>;
+  return <div className="top-level-container">Hello there</div>;
 };
