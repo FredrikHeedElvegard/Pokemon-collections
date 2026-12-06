@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 
 export const NavBar = () => {
   return (
@@ -16,6 +17,7 @@ export const NavBar = () => {
         </Link>
         <Link to="/about">About</Link>
       </div>
+      <TanStackRouterDevtools />
     </>
   );
 };
