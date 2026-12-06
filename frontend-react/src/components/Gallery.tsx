@@ -20,7 +20,6 @@ export const Gallery = ({
 
   return (
     <div>
-      <h1>Gallery</h1>
       {cards.map((c) => (
         <PokemonCard key={c.id} card={c} />
       ))}

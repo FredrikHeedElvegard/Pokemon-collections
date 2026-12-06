@@ -21,6 +21,7 @@ function Index() {
   return (
     <div className="top-level-container">
       <SearchForm onSearch={setTerm} />
+      <h1>Gallery</h1>
       <Gallery
         cards={data!}
         isLoading={isLoading}
