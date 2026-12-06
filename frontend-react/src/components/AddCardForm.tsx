@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
-import { addCardToCollection } from "../api/collections";
+import { addCardToCollection } from "../api/addCardToCollection";
 
 type Props = { cardId: string; collectionId: number };
 

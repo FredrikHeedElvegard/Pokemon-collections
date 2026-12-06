@@ -1,5 +1,6 @@
 import React from "react";
 import type { Card } from "../types";
+import { AddCardForm } from "./AddCardForm";
 
 export const PokemonCard = ({ card }: { card: Card }) => {
   return (
@@ -24,8 +25,9 @@ export const PokemonCard = ({ card }: { card: Card }) => {
       </div>
 
       <img className="card" src={`${card.image}/high.webp`} alt={card.name} />
-
-      <div className="cardForm"></div>
+      <div className="cardForm">
+        <AddCardForm cardId={card.id} collectionId={1} />
+      </div>
     </div>
   );
 };

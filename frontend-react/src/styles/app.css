@@ -52,6 +52,12 @@ body {
   width: 230px;
 }
 
+.navbar {
+  display: flex;
+  gap: 2rem;
+  padding: 1rem;
+}
+
 @media screen and (width >= 700px) {
   body {
     padding: 50px 30px;

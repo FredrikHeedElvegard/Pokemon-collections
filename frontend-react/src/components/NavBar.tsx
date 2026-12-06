@@ -4,11 +4,11 @@ import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 export const NavBar = () => {
   return (
     <>
-      <div>
+      <nav className="navbar">
         <Link to="/">HOME</Link>
         <Link to="/login">Login</Link>
         <Link to="/createAccount">Create account</Link>
-      </div>
+      </nav>
       <TanStackRouterDevtools />
     </>
   );
