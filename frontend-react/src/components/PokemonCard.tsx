@@ -1,12 +1,7 @@
 import React from "react";
 import type { Card } from "../types";
-import { Form } from "./Form";
-import { postUser } from "../apiCalls";
-import { useMutation } from "@tanstack/react-query";
 
 export const PokemonCard = ({ card }: { card: Card }) => {
-  const login = useMutation({ mutationFn: postUser });
-
   return (
     <div className="cardAndInfo">
       <div className="cardInfo">
@@ -30,17 +25,7 @@ export const PokemonCard = ({ card }: { card: Card }) => {
 
       <img className="card" src={`${card.image}/high.webp`} alt={card.name} />
 
-      <div className="cardForm">
-        <Form
-          fields={[
-            { name: "username", label: "Username" },
-            { name: "password", label: "Password", type: "password" },
-          ]}
-          submitLabel="Log in"
-          onSubmit={(v) => login.mutate()}
-          isSubmitting={login.isPending}
-        />
-      </div>
+      <div className="cardForm"></div>
     </div>
   );
 };
