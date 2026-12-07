@@ -6,13 +6,14 @@ export async function addCardToCollection(
   collectionId: number,
   body: AddCardBody,
 ) {
-  const res = await fetch(`${API_URL}Collections/${body.cardId}`, {
+  const res = await fetch(`${API_URL}Collections`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       collectionId,
       condition: body.condition,
       acquired: body.acquired,
+      cardId: body.cardId,
     }),
   });
 

@@ -18,7 +18,7 @@ builder.Services.AddDbContext<CollectionContext>(options =>
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("frontend", policy =>
-        policy.WithOrigins(builder.Configuration["FRONTEND_URL"])
+        policy.WithOrigins(builder.Configuration["FRONTEND_URL"], "http://localhost:5173")
               .AllowAnyHeader()
               .AllowAnyMethod());
 });
