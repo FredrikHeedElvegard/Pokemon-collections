@@ -16,7 +16,7 @@ export const Gallery = ({
   if (isError) return <div>There was an error loading the gallery</div>;
   if (isPending) return <div>No data has been set yet...</div>;
 
-  const handleClick = () => {};
+  //const handleClick = () => {};
 
   return (
     <div>

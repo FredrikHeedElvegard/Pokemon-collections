@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { Gallery } from "../components/Gallery";
 import { useState } from "react";
 import { searchCards } from "../api/searchCards";

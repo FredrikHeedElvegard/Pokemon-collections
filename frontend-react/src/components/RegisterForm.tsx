@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+/* import { useState, type FormEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import { registerUser } from "../api/users";
@@ -45,3 +45,4 @@ export const RegisterForm = () => {
     </form>
   );
 };
+ */
