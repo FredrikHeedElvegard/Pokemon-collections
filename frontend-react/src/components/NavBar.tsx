@@ -11,7 +11,7 @@ export const NavBar = () => {
           <SignInButton />
           <SignUpButton />
         </Show>
-        <Show when="signed-out">
+        <Show when="signed-in">
           <UserButton />
         </Show>
         <Link to="/collection">My collection</Link>
