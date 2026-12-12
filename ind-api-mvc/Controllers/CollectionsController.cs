@@ -41,7 +41,11 @@ namespace ind_api_mvc.Controllers
             if (card == null)
                 return NotFound();
 
-            CollectedCard? collectedCard = await repo.AddCollectedCard(post, card);
+            var userId = User.FindFirstValue("sub");
+            if (userId == null)
+                return NotFound();
+
+            CollectedCard? collectedCard = await repo.AddCollectedCard(userId!, post, card);
             if (collectedCard == null)
                 return NotFound();
 
