@@ -26,9 +26,9 @@ public class Repo
         return list;
     }
 
-    public async Task<CollectedCard?> AddCollectedCard(CollectedCardPost post, TcgdexCard cardInfo)
+    public async Task<CollectedCard?> AddCollectedCard(string userId, CollectedCardPost post, TcgdexCard cardInfo)
     {
-        var collection = await _db.Collections.Include(c => c.CollectedCards).FirstOrDefaultAsync(c => c.Id == post.CollectionId);
+        var collection = await _db.Collections.Include(c => c.CollectedCards).FirstOrDefaultAsync(c => c.OwnerId == userId);
         if (collection == null)
             return null;
 
