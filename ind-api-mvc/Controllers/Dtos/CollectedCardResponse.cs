@@ -4,7 +4,9 @@ using System.Data.SqlTypes;
 namespace ind_api_mvc.Controllers.Dtos;
 
 
-public record CollectedCardListItem(string collectionUser, string cardName, string nameOfSet, string condition, string aquired);
+public record CollectedCardListItemAdmin(string collectionUser, string cardName, string nameOfSet, string condition, string aquired);
+
+public record CollectedCardListItem(string cardName, string nameOfSet, string condition, string aquired);
 
 /* public record StaticValues(string Name, string ImgUrl);
 

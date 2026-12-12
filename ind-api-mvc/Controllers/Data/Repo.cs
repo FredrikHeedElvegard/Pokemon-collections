@@ -14,14 +14,14 @@ public class Repo
         _db = context;
     }
 
-    public async Task<List<CollectedCardListItem>> GetAllCollectedCards()
+    public async Task<List<CollectedCardListItemAdmin>> GetAllCollectedCards()
     {
         var collections = await _db.Collections.Include(c => c.CollectedCards).ToListAsync();
-        var list = new List<CollectedCardListItem>();
+        var list = new List<CollectedCardListItemAdmin>();
         foreach (var collection in collections)
         {
             foreach (var collectedCard in collection.CollectedCards)
-                list.Add(new CollectedCardListItem(collection.UserName, collectedCard.CardId, "?", collectedCard.Condition, collectedCard.Acquired));
+                list.Add(new CollectedCardListItemAdmin(collection.UserName, collectedCard.CardId, "?", collectedCard.Condition, collectedCard.Acquired));
         }
         return list;
     }
