@@ -30,7 +30,10 @@ public class Repo
     {
         var collection = await _db.Collections.Include(c => c.CollectedCards).FirstOrDefaultAsync(c => c.OwnerId == userId);
         if (collection == null)
-            return null;
+        {
+            await _db.Collections.AddAsync(collection = new Collection { UserName = post.userName, OwnerId = userId });
+            await _db.SaveChangesAsync();
+        }
 
         Card? card = await _db.Cards.FindAsync(cardInfo.Id);
         if (card == null)
@@ -59,9 +62,15 @@ public class Repo
         return collectedCard;
     }
 
-    public async Task<Collection?> GetCollection(string userId)
+    public async Task<Collection?> GetCollection(string userId, string userName)
     {
         var collection = await _db.Collections.Include(c => c.CollectedCards).FirstOrDefaultAsync(c => c.OwnerId == userId);
+
+        if (collection == null)
+        {
+            await _db.Collections.AddAsync(collection = new Collection { UserName = userName, OwnerId = userId });
+            await _db.SaveChangesAsync();
+        }
 
         return collection;
     }

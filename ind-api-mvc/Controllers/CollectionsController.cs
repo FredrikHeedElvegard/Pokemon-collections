@@ -27,6 +27,10 @@ namespace ind_api_mvc.Controllers
         public async Task<ActionResult<CollectedCardListItem>> GetCollection()
         {
             var userId = User.FindFirstValue("sub");
+            if (userId == null)
+                return NotFound();
+
+
 
 
         }
@@ -35,15 +39,18 @@ namespace ind_api_mvc.Controllers
         [Authorize("from-our-app")]
         public async Task<IActionResult> PostCard(CollectedCardPost post)
         {
+            var userId = User.FindFirstValue("sub");
+            if (userId == null)
+                return NotFound();
+
+
+
 
             TcgdexCard? card = await tcgdexClient
             .GetFromJsonAsync<TcgdexCard>($"https://api.tcgdex.net/v2/en/cards/{post.CardId}");
             if (card == null)
                 return NotFound();
 
-            var userId = User.FindFirstValue("sub");
-            if (userId == null)
-                return NotFound();
 
             CollectedCard? collectedCard = await repo.AddCollectedCard(userId!, post, card);
             if (collectedCard == null)
