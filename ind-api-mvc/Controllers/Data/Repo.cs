@@ -21,7 +21,7 @@ public class Repo
         foreach (var collection in collections)
         {
             foreach (var collectedCard in collection.CollectedCards)
-                list.Add(new CollectedCardListItem(collection.UserName, collectedCard.CardId, "?", collectedCard.Condition));
+                list.Add(new CollectedCardListItem(collection.UserName, collectedCard.CardId, "?", collectedCard.Condition, collectedCard.Acquired));
         }
         return list;
     }

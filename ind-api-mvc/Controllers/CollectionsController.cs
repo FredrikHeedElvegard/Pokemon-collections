@@ -21,6 +21,9 @@ namespace ind_api_mvc.Controllers
             this.tcgdexClient = tcgdexClient;
         }
 
+        [HttpGet]
+        [Authorize]
+        public ActionResult<>
 
         [HttpPost]
         [Authorize("from-our-app")]
