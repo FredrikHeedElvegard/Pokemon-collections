@@ -31,7 +31,7 @@ public class Repo
         var collection = await _db.Collections.Include(c => c.CollectedCards).FirstOrDefaultAsync(c => c.OwnerId == userId);
         if (collection == null)
         {
-            await _db.Collections.AddAsync(collection = new Collection { UserName = post.userName, OwnerId = userId });
+            await _db.Collections.AddAsync(collection = new Collection { UserName = post.UserName, OwnerId = userId });
             await _db.SaveChangesAsync();
         }
 
