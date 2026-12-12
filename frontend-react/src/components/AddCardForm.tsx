@@ -32,6 +32,7 @@ export const AddCardForm = ({ cardId, collectionId }: Props) => {
 
   if (!isLoaded) return <div>Loading</div>;
   if (!isSignedIn) return <div>Sign in to add cards to collection</div>;
+  if (!user.username) return <div>Add a username to your account</div>;
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
