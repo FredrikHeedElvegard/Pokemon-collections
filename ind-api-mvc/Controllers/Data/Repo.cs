@@ -59,6 +59,13 @@ public class Repo
         return collectedCard;
     }
 
+    public async Task<Collection?> GetCollection(string userId)
+    {
+        var collection = await _db.Collections.Include(c => c.CollectedCards).FirstOrDefaultAsync(c => c.OwnerId == userId);
+
+        return collection;
+    }
+
     public void RemoveAt(int id)
     {
         /* cards.RemoveAt(id);

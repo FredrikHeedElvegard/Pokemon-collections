@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using ind_api_mvc.Controllers.Data;
 using ind_api_mvc.Controllers.Dtos;
 using ind_api_mvc.Models;
@@ -22,8 +23,13 @@ namespace ind_api_mvc.Controllers
         }
 
         [HttpGet]
-        [Authorize]
-        public ActionResult<>
+        [Authorize("from-our-app")]
+        public async Task<ActionResult<CollectedCardListItem>> GetCollection()
+        {
+            var userId = User.FindFirstValue("sub");
+
+
+        }
 
         [HttpPost]
         [Authorize("from-our-app")]
