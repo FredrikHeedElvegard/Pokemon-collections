@@ -2,6 +2,7 @@ using ind_api_mvc.Controllers.Data;
 using ind_api_mvc.Controllers.Dtos;
 using ind_api_mvc.Models;
 using ind_api_mvc.Models.External;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ActionConstraints;
 
@@ -22,6 +23,7 @@ namespace ind_api_mvc.Controllers
 
 
         [HttpPost]
+        [Authorize("from-our-app")]
         public async Task<IActionResult> PostCard(CollectedCardPost post)
         {
 
