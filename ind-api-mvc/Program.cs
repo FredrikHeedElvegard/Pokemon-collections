@@ -17,7 +17,14 @@ builder.Services
     options.TokenValidationParameters.ValidateAudience = false;
     options.MapInboundClaims = false;
 });
-builder.Services.AddAuthorization();
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy(
+        "from-our-app",
+    policy => policy.RequireClaim(
+    "azp", builder.Configuration["Clerk:AuthorizedParty"]!));
+    options.AddPolicy("is-admin", policy => policy.RequireClaim("role", "admin"));
+});
 
 builder.Services.AddControllersWithViews();
 builder.Services.AddOpenApi();

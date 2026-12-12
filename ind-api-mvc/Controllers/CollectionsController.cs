@@ -39,6 +39,10 @@ namespace ind_api_mvc.Controllers
             return Created();
         }
 
+        [HttpGet("admin-only")]
+        [Authorize("is-admin")]
+        public IActionResult AdminOnly() => Ok(new { Message = "Admins only" });
+
         [HttpDelete("{id}")]
         public IActionResult Delete(string id)
         {
