@@ -62,9 +62,12 @@ public class Repo
         return collectedCard;
     }
 
-    public async Task<Collection?> GetCollection(string userId, string userName)
+    public async Task<Collection> GetCollection(string userId, string userName)
     {
-        var collection = await _db.Collections.Include(c => c.CollectedCards).FirstOrDefaultAsync(c => c.OwnerId == userId);
+        var collection = await _db.Collections
+        .Include(c => c.CollectedCards)
+        .ThenInclude(cc => cc.Card)
+        .FirstOrDefaultAsync(c => c.OwnerId == userId);
 
         if (collection == null)
         {

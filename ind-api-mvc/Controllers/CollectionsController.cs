@@ -22,17 +22,19 @@ namespace ind_api_mvc.Controllers
             this.tcgdexClient = tcgdexClient;
         }
 
-        [HttpGet]
+        [HttpGet("{userName}")]
         [Authorize("from-our-app")]
-        public async Task<ActionResult<CollectedCardListItem>> GetCollection()
+        public async Task<ActionResult<CollectedCardListItem[]>> GetCollection(string userName)
         {
             var userId = User.FindFirstValue("sub");
             if (userId == null)
                 return NotFound();
 
+            var collection = await repo.GetCollection(userId, userName);
 
-
-
+            return collection.CollectedCards
+            .Select(c => new CollectedCardListItem(c.Card.Name, c.Card.SetId, c.Condition, c.Acquired))
+            .ToArray();
         }
 
         [HttpPost]
@@ -42,8 +44,6 @@ namespace ind_api_mvc.Controllers
             var userId = User.FindFirstValue("sub");
             if (userId == null)
                 return NotFound();
-
-
 
 
             TcgdexCard? card = await tcgdexClient
