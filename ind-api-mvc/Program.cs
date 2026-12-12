@@ -4,8 +4,20 @@ using ind_api_mvc.Controllers.Data;
 using ind_api_mvc.Models;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services
+.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+.AddJwtBearer(options =>
+{
+    options.Authority = builder.Configuration["Clerk:Authority"];
+    options.TokenValidationParameters.ValidateAudience = false;
+    options.MapInboundClaims = false;
+});
+builder.Services.AddAuthorization();
 
 builder.Services.AddControllersWithViews();
 builder.Services.AddOpenApi();
@@ -24,7 +36,11 @@ builder.Services.AddCors(options =>
 });
 
 
+
 var app = builder.Build();
+
+app.UseAuthentication();
+app.UseAuthorization();
 
 using (var scope = app.Services.CreateScope())
 {
