@@ -2,22 +2,29 @@ import { useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import { addCardToCollection } from "../api/addCardToCollection";
+import { useUser } from "@clerk/react";
 
 type Props = { cardId: string; collectionId: number };
 
 export const AddCardForm = ({ cardId, collectionId }: Props) => {
   const [condition, setCondition] = useState("Near Mint");
   const [acquired, setAcquired] = useState("");
+  const { user, isSignedIn, isLoaded } = useUser();
   const queryClient = useQueryClient();
 
   const addCard = useMutation({
     mutationFn: () =>
-      addCardToCollection(collectionId, { cardId, condition, acquired }),
+      addCardToCollection(user!.username!, { cardId, condition, acquired }),
     onSuccess: () => {
       toast.success("Card added!");
-      queryClient.invalidateQueries({ queryKey: ["collection", collectionId] });
+      queryClient.invalidateQueries({
+        queryKey: ["collection", collectionId],
+      });
     },
   });
+
+  if (!isLoaded) return <div>Loading</div>;
+  if (!isSignedIn) return <div>Sign in to add cards to collection</div>;
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
