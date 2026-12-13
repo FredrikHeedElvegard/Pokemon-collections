@@ -12,6 +12,6 @@ export const getCollection = async (
   if (res.status === 404) return [];
   if (!res.ok) throw new Error(`Could not load collection (${res.status})`);
 
-  const collection: { collectedCards: CollectedCard[] } = await res.json();
-  return collection.collectedCards;
+  const collectedCards: CollectedCard[] = await res.json();
+  return collectedCards;
 };

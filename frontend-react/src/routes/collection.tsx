@@ -19,7 +19,7 @@ function Collection() {
       const token = await getToken();
       if (!token) {
         toast.error("User not logged in");
-        return;
+        throw new Error("User not logged in");
       }
       const collection: CollectedCard[] = await getCollection(
         token,
@@ -39,7 +39,7 @@ function Collection() {
         {data!.map((c, i) => (
           <li key={i}>
             <div>{c.cardName}</div>
-            <img src={c.imgUrl} alt="" />
+            <img src={c.imgUrl + "/high.webp"} alt={c.cardName} />
           </li>
         ))}
       </ul>
