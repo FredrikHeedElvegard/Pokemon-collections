@@ -1,14 +1,17 @@
 using System;
 using ind_api_mvc.Dtos;
 using ind_api_mvc.Models;
+using ind_api_mvc.Repositories;
 
 namespace ind_api_mvc.Services;
 
 public class CollectionsService
 {
+    private readonly ICollectionRepository _repo;
+    public CollectionsService(ICollectionRepository repo) => _repo = repo;
     public async Task<List<CollectedCardListItemAdmin>> GetAllCollectedCards()
     {
-        var collections = await _db.Collections.Include(c => c.CollectedCards).ToListAsync();
+        var collections = await _repo.GetAllCollectionsIncludeCollectedCards();
         var list = new List<CollectedCardListItemAdmin>();
         foreach (var collection in collections)
         {
@@ -20,24 +23,24 @@ public class CollectionsService
 
     public async Task<CollectedCard?> AddCollectedCard(string userId, CollectedCardPost post, TcgdexCard cardInfo)
     {
-        var collection = await _db.Collections.Include(c => c.CollectedCards).FirstOrDefaultAsync(c => c.OwnerId == userId);
+        var collection = await _repo.GetCollectionIncludeCollectedCards(userId);
         if (collection == null)
         {
-            await _db.Collections.AddAsync(collection = new Collection { UserName = post.UserName, OwnerId = userId });
-            await _db.SaveChangesAsync();
+            await _repo.AddCollection(collection = new Collection { UserName = post.UserName, OwnerId = userId });
+            await _repo.SaveChangesAsync();
         }
 
-        Card? card = await _db.Cards.FindAsync(cardInfo.Id);
+        Card? card = await _repo.TryFindCard(cardInfo.Id);
         if (card == null)
         {
-            Set? set = await _db.Sets.FindAsync(cardInfo.Set.Id);
+            Set? set = await _repo.TryFindSet(cardInfo.Set.Id);
             if (set == null)
             {
                 set = new Set { ID = cardInfo.Set.Id, Name = cardInfo.Set.Name };
-                await _db.Sets.AddAsync(set);
+                await _repo.AddSet(set);
             }
             card = new Card { Id = cardInfo.Id, Name = cardInfo.Name, ImgUrl = cardInfo.Image, Set = set };
-            await _db.Cards.AddAsync(card);
+            await _repo.AddCard(card);
         }
 
         var collectedCard = new CollectedCard
@@ -50,22 +53,18 @@ public class CollectionsService
 
         collection.CollectedCards.Add(collectedCard);
 
-        await _db.SaveChangesAsync();
+        await _repo.SaveChangesAsync();
         return collectedCard;
     }
 
     public async Task<Collection> GetCollection(string userId, string userName)
     {
-        var collection = await _db.Collections
-        .Include(c => c.CollectedCards)
-        .ThenInclude(cc => cc.Card)
-        .ThenInclude(c => c.Set)
-        .FirstOrDefaultAsync(c => c.OwnerId == userId);
+        var collection = await _repo.GetCollectionIncludeEverything(userId);
 
         if (collection == null)
         {
-            await _db.Collections.AddAsync(collection = new Collection { UserName = userName, OwnerId = userId });
-            await _db.SaveChangesAsync();
+            await _repo.AddCollection(collection = new Collection { UserName = userName, OwnerId = userId });
+            await _repo.SaveChangesAsync();
         }
 
         return collection;
