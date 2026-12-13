@@ -2,8 +2,9 @@ import { useAuth, useUser } from "@clerk/react";
 import { createFileRoute } from "@tanstack/react-router";
 import { getCollection } from "../api/getCollection";
 import { toast } from "react-toastify";
-import type { CollectedCard } from "../types";
+import type { CollectedCard as CollectedCardType } from "../types";
 import { useQuery } from "@tanstack/react-query";
+import { CollectedCard } from "../components/CollectedCard";
 
 export const Route = createFileRoute("/collection")({
   component: Collection,
@@ -21,7 +22,7 @@ function Collection() {
         toast.error("User not logged in");
         throw new Error("User not logged in");
       }
-      const collection: CollectedCard[] = await getCollection(
+      const collection: CollectedCardType[] = await getCollection(
         token,
         user!.username!,
       );
@@ -35,14 +36,9 @@ function Collection() {
 
   return (
     <>
-      <ul>
-        {data!.map((c, i) => (
-          <li key={i}>
-            <div>{c.cardName}</div>
-            <img src={c.imgUrl + "/high.webp"} alt={c.cardName} />
-          </li>
-        ))}
-      </ul>
+      {data!.map((c, i) => (
+        <CollectedCard key={i} card={c} />
+      ))}
     </>
   );
 }
