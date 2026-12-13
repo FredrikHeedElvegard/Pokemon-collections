@@ -5,6 +5,7 @@ using ind_api_mvc.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ActionConstraints;
+using ind_api_mvc.Services;
 
 namespace ind_api_mvc.Controllers
 {
@@ -12,12 +13,12 @@ namespace ind_api_mvc.Controllers
     [ApiController]
     public class CollectionsController : ControllerBase
     {
-        readonly Repo repo;
+        readonly CollectionsService _service;
         readonly HttpClient tcgdexClient;
 
-        public CollectionsController(Repo repo, HttpClient tcgdexClient)
+        public CollectionsController(CollectionsService service, HttpClient tcgdexClient)
         {
-            this.repo = repo;
+            this._service = service;
             this.tcgdexClient = tcgdexClient;
         }
 
@@ -29,7 +30,7 @@ namespace ind_api_mvc.Controllers
             if (userId == null)
                 return NotFound();
 
-            var collection = await repo.GetCollection(userId, userName);
+            var collection = await _service.GetCollection(userId, userName);
 
             return collection.CollectedCards
             .Select(c => new CollectedCardListItem(c.Card.Name, c.Card.ImgUrl, c.Card.SetId, c.Condition, c.Acquired))
@@ -51,7 +52,7 @@ namespace ind_api_mvc.Controllers
                 return NotFound();
 
 
-            CollectedCard? collectedCard = await repo.AddCollectedCard(userId!, post, card);
+            CollectedCard? collectedCard = await _service.AddCollectedCard(userId!, post, card);
             if (collectedCard == null)
                 return NotFound();
 
