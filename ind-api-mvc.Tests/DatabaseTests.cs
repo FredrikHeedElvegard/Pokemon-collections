@@ -1,9 +1,9 @@
 ﻿using System.Collections.ObjectModel;
-using ind_api_mvc.Controllers.Data;
-using ind_api_mvc.Controllers.Dtos;
+using ind_api_mvc.Repositories;
+using ind_api_mvc.Dtos;
 using ind_api_mvc.Models;
-using ind_api_mvc.Models.External;
 using Microsoft.EntityFrameworkCore;
+using ind_api_mvc.Services;
 
 namespace ind_api_mvc.Tests;
 
@@ -11,7 +11,7 @@ namespace ind_api_mvc.Tests;
 public class DatabaseCollection : ICollectionFixture<DatabaseFixture> { }
 
 [Collection("Database")]
-public class RepoTests(DatabaseFixture fixture)
+public class DatabaseTests(DatabaseFixture fixture)
 {
     private readonly CollectedCardPost _fakePost = new CollectedCardPost(
             "randomUser",
@@ -50,10 +50,11 @@ public class RepoTests(DatabaseFixture fixture)
     public async Task AddNewCollectedCard_InRepo_CreatesNewCollectionWithCard()
     {
         using var context = fixture.CreateContext();
-        var repository = new Repo(context);
+        var service = new CollectionsService(new Repo(context));
+        string ownerIdTest = "randomUserId1";
 
-        await repository
-        .AddCollectedCard("randomUserId1", _fakePost, _fakeTcgCard);
+        await service
+        .AddCollectedCard(ownerIdTest, _fakePost, _fakeTcgCard);
 
         var collections = await context.Collections
         .Include(c => c.CollectedCards)
@@ -61,20 +62,22 @@ public class RepoTests(DatabaseFixture fixture)
         .ThenInclude(c => c.Set)
         .ToListAsync();
 
-        Assert.Equal("randomUserId1", collections[0].OwnerId);
-        Assert.Equal("Charizard", collections[0].CollectedCards[0].Card.Name);
-        Assert.Equal("FakeSetName", collections[0].CollectedCards[0].Card.Set.Name);
+        var collection = collections.FirstOrDefault(c => c.OwnerId == ownerIdTest)!;
+
+        Assert.Equal(ownerIdTest, collection.OwnerId);
+        Assert.Equal("Charizard", collection.CollectedCards[0].Card.Name);
+        Assert.Equal("FakeSetName", collection.CollectedCards[0].Card.Set.Name);
     }
 
     [Fact]
     public async Task GetCollection_InRepo_ReturnsCollection()
     {
         using var context = fixture.CreateContext();
-        var repository = new Repo(context);
+        var service = new CollectionsService(new Repo(context));
         context.CollectedCards.Add(GetFakeCollectedCard());
         await context.SaveChangesAsync();
 
-        var collection = await repository.GetCollection("randomUserId2", "Ash");
+        var collection = await service.GetCollection("randomUserId2", "Ash");
 
         Assert.Equal("Ash", collection.UserName);
         Assert.Equal("randomUserId2", collection.OwnerId);
