@@ -78,31 +78,5 @@ public class Repo
         return collection;
     }
 
-    public void RemoveAt(int id)
-    {
-        /* cards.RemoveAt(id);
-
-        for (int i = 0; i < cards.Count; i++)
-        {
-            cards[i].Id = i;
-        } */
-    }
-
-    /*    public CollectedCardResponse UpdateCard(int id, PatchValues patchValues)
-       {
-            var cardToUpdate = cards[id];
-
-            var staticValues = cardToUpdate.StaticValues;
-
-            cards[id] = new CollectedCardResponse(staticValues, patchValues);
-            for (int i = 0; i < cards.Count; i++)
-            {
-                cards[i].Id = i;
-            }
-
-            return cards[id];
-
-           return null;
-       } */
 
 }
