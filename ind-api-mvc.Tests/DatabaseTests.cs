@@ -71,8 +71,15 @@ public class RepoTests(DatabaseFixture fixture)
     {
         using var context = fixture.CreateContext();
         var repository = new Repo(context);
+        context.CollectedCards.Add(GetFakeCollectedCard());
+        await context.SaveChangesAsync();
 
+        var collection = await repository.GetCollection("randomUserId2", "Ash");
 
+        Assert.Equal("Ash", collection.UserName);
+        Assert.Equal("randomUserId2", collection.OwnerId);
+        Assert.Equal("randomCardId2", collection.CollectedCards[0].Card.Id);
+        Assert.Equal("randomSetId2", collection.CollectedCards[0].Card.Set.ID);
     }
 }
 

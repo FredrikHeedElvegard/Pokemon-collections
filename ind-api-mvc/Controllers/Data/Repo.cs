@@ -67,6 +67,7 @@ public class Repo
         var collection = await _db.Collections
         .Include(c => c.CollectedCards)
         .ThenInclude(cc => cc.Card)
+        .ThenInclude(c => c.Set)
         .FirstOrDefaultAsync(c => c.OwnerId == userId);
 
         if (collection == null)
