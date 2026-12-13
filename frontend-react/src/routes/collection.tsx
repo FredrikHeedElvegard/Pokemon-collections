@@ -31,6 +31,10 @@ function Collection() {
     enabled: !!user && !!user.username,
   });
 
+  if (!user) return <div>Login to see your collection</div>;
+  if (!user.username)
+    return <div>Create a user name to see you collection</div>;
+
   if (isLoading) return <div>Loading cards</div>;
   if (isError) return <div>Error loading cards</div>;
 
