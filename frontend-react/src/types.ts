@@ -21,3 +21,11 @@ export type Card = {
     firstEdition: boolean;
   };
 };
+
+export type CollectedCard = {
+  cardName: string;
+  nameOfSet: string;
+  condition: string;
+  aquired: string;
+  imgUrl: string;
+};
