@@ -26,6 +26,7 @@ services:
       context: ./frontend-react
       args:
         VITE_API_URL: ${VITE_API_URL}
+        VITE_CLERK_PUBLISHABLE_KEY: ${VITE_CLERK_PUBLISHABLE_KEY}
 
     ports:
       - "${FRONTEND_PORT}:80"
@@ -39,6 +40,7 @@ services:
     environment:
       DB_CONNECTION_STRING: ${DB_CONNECTION_STRING}
       FRONTEND_URL: ${FRONTEND_URL}
+      Clerk__AuthorizedParty: http://localhost:${FRONTEND_PORT}
     depends_on:
       mssql-db:
         condition: service_healthy
