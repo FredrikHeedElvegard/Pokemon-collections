@@ -33,7 +33,7 @@ namespace ind_api_mvc.Controllers
             var collection = await repo.GetCollection(userId, userName);
 
             return collection.CollectedCards
-            .Select(c => new CollectedCardListItem(c.Card.Name, c.Card.SetId, c.Condition, c.Acquired))
+            .Select(c => new CollectedCardListItem(c.Card.Name, c.Card.ImgUrl, c.Card.SetId, c.Condition, c.Acquired))
             .ToArray();
         }
 
