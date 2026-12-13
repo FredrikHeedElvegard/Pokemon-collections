@@ -13,38 +13,6 @@ public class DatabaseCollection : ICollectionFixture<DatabaseFixture> { }
 [Collection("Database")]
 public class DatabaseTests(DatabaseFixture fixture)
 {
-    private readonly CollectedCardPost _fakePost = new CollectedCardPost(
-            "randomUser",
-            "1980",
-            "rough",
-            "randomCardId1"
-            );
-
-    private readonly TcgdexCard _fakeTcgCard = new TcgdexCard(
-                "randomCardId1",
-                "Charizard",
-                "",
-                "",
-                null,
-                new TcgdexSet("randomSetId1", "FakeSetName"),
-                null
-                );
-
-
-    CollectedCard GetFakeCollectedCard()
-    {
-        var set = new Set { ID = "randomSetId2", Name = "Test Set" };
-        var card = new Card { Id = "randomCardId2", Name = "Blastoise", ImgUrl = "FakeUrl", Set = set };
-        var collection = new Collection { OwnerId = "randomUserId2", UserName = "Ash" };
-
-        return new CollectedCard
-        {
-            Condition = "Rough",
-            Acquired = "1980",
-            Card = card,
-            Collection = collection
-        };
-    }
 
     [Fact]
     public async Task AddNewCollectedCard_InRepo_CreatesNewCollectionWithCard()
