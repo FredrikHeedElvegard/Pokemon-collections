@@ -22,7 +22,7 @@ public class DatabaseTests(DatabaseFixture fixture)
         string ownerIdTest = "randomUserId1";
 
         await service
-        .AddCollectedCard(ownerIdTest, _fakePost, _fakeTcgCard);
+        .AddCollectedCard(ownerIdTest, FakeData._fakePost, FakeData._fakeTcgCard);
 
         var collections = await context.Collections
         .Include(c => c.CollectedCards)
@@ -42,7 +42,7 @@ public class DatabaseTests(DatabaseFixture fixture)
     {
         using var context = fixture.CreateContext();
         var service = new CollectionsService(new Repo(context));
-        context.CollectedCards.Add(GetFakeCollectedCard());
+        context.CollectedCards.Add(FakeData.GetFakeCollectedCard());
         await context.SaveChangesAsync();
 
         var collection = await service.GetCollection("randomUserId2", "Ash");

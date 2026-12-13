@@ -35,4 +35,21 @@ public static class FakeData
             Collection = collection
         };
     }
+
+    public static Collection GetFakeCollection()
+    {
+        var set = new Set { ID = "randomSetId3", Name = "Base Set" };
+        var card = new Card { Id = "randomCardId3-4", Name = "Charizard", ImgUrl = "https://example.com/charizard", Set = set };
+
+        return new Collection
+        {
+            Id = 1,
+            OwnerId = "randomUserId3",
+            UserName = "Misty",
+            CollectedCards =
+            [
+                new CollectedCard { Id = 1, Condition = "Mint", Acquired = "2024", Card = card }
+            ]
+        };
+    }
 }

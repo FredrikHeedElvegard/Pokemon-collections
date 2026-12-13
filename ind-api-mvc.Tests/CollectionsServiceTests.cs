@@ -8,12 +8,11 @@ namespace ind_api_mvc.Tests;
 public class CollectionsServiceTests
 {
 
-    ICollectionRepository fakeRepo = new FakeRepo();
-
     [Fact]
     public void AddCardPost_ReturnsCollectedCard()
     {
 
+        ICollectionRepository fakeRepo = new FakeRepo();
 
         Assert.Equal(1, 1);
     }
@@ -38,7 +37,7 @@ class FakeRepo : ICollectionRepository
 
     public async Task<Collection[]> GetAllCollectionsIncludeCollectedCards()
     {
-        return new Collection[] { new Collection() };
+        throw new NotImplementedException();
     }
 
     public Task<Collection?> GetCollectionIncludeCollectedCards(string ownerId)
