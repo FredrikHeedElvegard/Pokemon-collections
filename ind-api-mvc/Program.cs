@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Options;
+using ind_api_mvc.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -27,7 +28,9 @@ builder.Services.AddAuthorization(options =>
 
 builder.Services.AddControllersWithViews();
 builder.Services.AddOpenApi();
-builder.Services.AddScoped<Repo>();
+builder.Services.AddScoped<CollectionsService>();
+builder.Services.AddScoped<ICollectionRepository, Repo>();
+
 builder.Services.AddSingleton<HttpClient>();
 
 builder.Services.AddDbContext<CollectionContext>(options =>
@@ -54,11 +57,11 @@ using (var scope = app.Services.CreateScope())
 
     await db.Database.MigrateAsync();
 
-    if (!await db.Collections.AnyAsync())
-    {
-        db.Collections.Add(new Collection { UserName = "Ash" });
-        await db.SaveChangesAsync();
-    }
+    /*   if (!await db.Collections.AnyAsync())
+      {
+          db.Collections.Add(new Collection { UserName = "Ash" });
+          await db.SaveChangesAsync();
+      } */
 }
 
 if (!app.Environment.IsDevelopment())
