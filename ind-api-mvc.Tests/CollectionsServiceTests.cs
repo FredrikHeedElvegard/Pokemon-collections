@@ -1,6 +1,7 @@
 using System;
 using ind_api_mvc.Models;
 using ind_api_mvc.Repositories;
+using ind_api_mvc.Services;
 
 namespace ind_api_mvc.Tests;
 
@@ -9,12 +10,14 @@ public class CollectionsServiceTests
 {
 
     [Fact]
-    public void AddCardPost_ReturnsCollectedCard()
+    public async Task GetCollection_ReturnsCollection()
     {
-
         ICollectionRepository fakeRepo = new FakeRepo();
+        CollectionsService service = new CollectionsService(fakeRepo);
 
-        Assert.Equal(1, 1);
+        var collection = await service.GetCollection("randomUserId3", "randomName");
+
+        Assert.Equal("randomUserId3", collection.OwnerId);
     }
 }
 
@@ -45,9 +48,9 @@ class FakeRepo : ICollectionRepository
         throw new NotImplementedException();
     }
 
-    public Task<Collection?> GetCollectionIncludeEverything(string ownerId)
+    public async Task<Collection?> GetCollectionIncludeEverything(string ownerId)
     {
-        throw new NotImplementedException();
+        return FakeData.GetFakeCollection(ownerId);
     }
 
     public Task SaveChangesAsync()

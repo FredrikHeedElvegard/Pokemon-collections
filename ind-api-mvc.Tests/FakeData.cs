@@ -36,7 +36,7 @@ public static class FakeData
         };
     }
 
-    public static Collection GetFakeCollection()
+    public static Collection GetFakeCollection(string ownerId)
     {
         var set = new Set { ID = "randomSetId3", Name = "Base Set" };
         var card = new Card { Id = "randomCardId3-4", Name = "Charizard", ImgUrl = "https://example.com/charizard", Set = set };
@@ -44,7 +44,7 @@ public static class FakeData
         return new Collection
         {
             Id = 1,
-            OwnerId = "randomUserId3",
+            OwnerId = ownerId,
             UserName = "Misty",
             CollectedCards =
             [
