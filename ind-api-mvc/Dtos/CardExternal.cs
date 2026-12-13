@@ -1,4 +1,4 @@
-namespace ind_api_mvc.Models.External;
+namespace ind_api_mvc.Dtos;
 
 public record TcgdexCard(
     string Id,

@@ -1,10 +1,9 @@
 using System;
-using ind_api_mvc.Controllers.Dtos;
+using ind_api_mvc.Dtos;
 using ind_api_mvc.Models;
-using ind_api_mvc.Models.External;
 using Microsoft.EntityFrameworkCore;
 
-namespace ind_api_mvc.Controllers.Data;
+namespace ind_api_mvc.Repositories;
 
 public class Repo
 {

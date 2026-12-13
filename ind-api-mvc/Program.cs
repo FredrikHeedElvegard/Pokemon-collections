@@ -1,5 +1,5 @@
 using ind_api_mvc;
-using ind_api_mvc.Controllers.Data;
+using ind_api_mvc.Repositories;
 using ind_api_mvc.Models;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;

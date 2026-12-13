@@ -1,7 +1,7 @@
 using System;
 using System.Data.SqlTypes;
 
-namespace ind_api_mvc.Controllers.Dtos;
+namespace ind_api_mvc.Dtos;
 
 
 public record CollectedCardListItemAdmin(string collectionUser, string cardName, string nameOfSet, string condition, string aquired);

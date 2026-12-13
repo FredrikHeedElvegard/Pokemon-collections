@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using ind_api_mvc.Models;
-using ind_api_mvc.Controllers.Data;
+using ind_api_mvc.Repositories;
 
 namespace ind_api_mvc.Controllers;
 
