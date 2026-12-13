@@ -17,19 +17,34 @@ public class RepoTests(DatabaseFixture fixture)
             "randomUser",
             "1980",
             "rough",
-            "base1-4"
+            "randomCardId1"
             );
 
-    private readonly TcgdexCard _fakeCard = new TcgdexCard(
-                "base1-4",
+    private readonly TcgdexCard _fakeTcgCard = new TcgdexCard(
+                "randomCardId1",
                 "Charizard",
                 "",
                 "",
                 null,
-                new TcgdexSet("randomSetId", "FakeSetName"),
+                new TcgdexSet("randomSetId1", "FakeSetName"),
                 null
                 );
 
+
+    CollectedCard GetFakeCollectedCard()
+    {
+        var set = new Set { ID = "randomSetId2", Name = "Test Set" };
+        var card = new Card { Id = "randomCardId2", Name = "Blastoise", ImgUrl = "FakeUrl", Set = set };
+        var collection = new Collection { OwnerId = "randomUserId2", UserName = "Ash" };
+
+        return new CollectedCard
+        {
+            Condition = "Rough",
+            Acquired = "1980",
+            Card = card,
+            Collection = collection
+        };
+    }
 
     [Fact]
     public async Task AddNewCollectedCard_InRepo_CreatesNewCollectionWithCard()
@@ -38,7 +53,7 @@ public class RepoTests(DatabaseFixture fixture)
         var repository = new Repo(context);
 
         await repository
-        .AddCollectedCard("randomId1", _fakePost, _fakeCard);
+        .AddCollectedCard("randomUserId1", _fakePost, _fakeTcgCard);
 
         var collections = await context.Collections
         .Include(c => c.CollectedCards)
@@ -46,9 +61,18 @@ public class RepoTests(DatabaseFixture fixture)
         .ThenInclude(c => c.Set)
         .ToListAsync();
 
-        Assert.Equal("randomId1", collections[0].OwnerId);
+        Assert.Equal("randomUserId1", collections[0].OwnerId);
         Assert.Equal("Charizard", collections[0].CollectedCards[0].Card.Name);
         Assert.Equal("FakeSetName", collections[0].CollectedCards[0].Card.Set.Name);
+    }
+
+    [Fact]
+    public async Task GetCollection_InRepo_ReturnsCollection()
+    {
+        using var context = fixture.CreateContext();
+        var repository = new Repo(context);
+
+
     }
 }
 
