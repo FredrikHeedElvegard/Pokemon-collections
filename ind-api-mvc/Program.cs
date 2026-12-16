@@ -34,7 +34,7 @@ builder.Services.AddScoped<ICollectionRepository, Repo>();
 builder.Services.AddSingleton<HttpClient>();
 
 builder.Services.AddDbContext<CollectionContext>(options =>
-    options.UseSqlServer(builder.Configuration["DB_CONNECTION_STRING"]));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
 
 builder.Services.AddCors(options =>
 {
@@ -51,18 +51,6 @@ var app = builder.Build();
 app.UseAuthentication();
 app.UseAuthorization();
 
-using (var scope = app.Services.CreateScope())
-{
-    var db = scope.ServiceProvider.GetRequiredService<CollectionContext>();
-
-    await db.Database.MigrateAsync();
-
-    /*   if (!await db.Collections.AnyAsync())
-      {
-          db.Collections.Add(new Collection { UserName = "Ash" });
-          await db.SaveChangesAsync();
-      } */
-}
 
 if (!app.Environment.IsDevelopment())
 {
