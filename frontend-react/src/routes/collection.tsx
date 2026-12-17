@@ -1,5 +1,5 @@
 import { useAuth, useUser } from "@clerk/react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { getCollection } from "../api/getCollection";
 import { toast } from "react-toastify";
 import type { CollectedCard as CollectedCardType } from "../types";
@@ -39,10 +39,29 @@ function Collection() {
   if (isError) return <div>Error loading cards</div>;
 
   return (
-    <>
-      {data!.map((c, i) => (
-        <CollectedCard key={i} card={c} />
-      ))}
-    </>
+    <main className="mx-auto max-w-6xl px-4 py-8">
+      <div className="mb-6 flex items-baseline justify-between">
+        <h1>My collection</h1>
+        <p className="text-muted">{data!.length} cards</p>
+      </div>
+
+      {data!.length === 0 ? (
+        <div className="rounded-2xl bg-white p-10 text-center shadow-md">
+          <p className="mb-4 text-muted">You don't have any cards yet.</p>
+          <Link
+            to="/"
+            className="inline-block rounded-lg bg-accent px-5 py-3 font-semibold text-white hover:brightness-110"
+          >
+            Find your first card
+          </Link>
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+          {data!.map((c, i) => (
+            <CollectedCard key={i} card={c} />
+          ))}
+        </div>
+      )}
+    </main>
   );
 }

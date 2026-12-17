@@ -41,8 +41,13 @@ export const AddCardForm = ({ cardId, collectionId }: Props) => {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <select value={condition} onChange={(e) => setCondition(e.target.value)}>
+    <form onSubmit={handleSubmit} className="flex flex-col gap-2 text-sm">
+      <select
+        value={condition}
+        onChange={(e) => setCondition(e.target.value)}
+        aria-label="Condition"
+        className="w-full rounded-lg border border-slate-300 bg-white px-2 py-2"
+      >
         <option>Mint</option>
         <option>Near Mint</option>
         <option>Excellent</option>
@@ -53,8 +58,21 @@ export const AddCardForm = ({ cardId, collectionId }: Props) => {
         type="date"
         value={acquired}
         onChange={(e) => setAcquired(e.target.value)}
+        aria-label="Date acquired"
+        className="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2 py-2"
       />
-      <button disabled={addCard.isPending}>Add to collection</button>
+      <button
+        disabled={addCard.isPending}
+        className="cursor-pointer rounded-lg bg-accent px-3 py-2 font-semibold text-white hover:brightness-110 disabled:cursor-wait disabled:opacity-60"
+      >
+        {addCard.isPending ? "Adding..." : "Add to collection"}
+      </button>
+      {addCard.isSuccess && (
+        <p className="text-green-700">Added to your collection</p>
+      )}
+      {addCard.isError && (
+        <p className="text-red-700">Couldn't add the card. Try again.</p>
+      )}
     </form>
   );
 };

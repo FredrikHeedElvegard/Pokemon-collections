@@ -10,7 +10,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const [term, setTerm] = useState("");
+  const [term, setTerm] = useState(sessionStorage.getItem("searchTerm") ?? "");
 
   const { data, isLoading, isPending, isError } = useQuery({
     queryKey: ["search", term],
@@ -19,15 +19,26 @@ function Index() {
   });
 
   return (
-    <div className="top-level-container">
-      <SearchForm onSearch={setTerm} />
-      <h1>Gallery</h1>
+    <main className="mx-auto max-w-6xl px-4 py-8">
+      <section className="mb-8 rounded-2xl bg-white p-6 shadow-md">
+        <h1 className="mb-1">Find Pokémon cards</h1>
+        <p className="mb-5 text-muted">
+          Search for a card and add it to your collection.
+        </p>
+        <SearchForm
+          onSearch={(searchTerm: string) => {
+            sessionStorage.setItem("searchTerm", searchTerm);
+            setTerm(searchTerm);
+          }}
+        />
+      </section>
+
       <Gallery
         cards={data!}
         isLoading={isLoading}
         isError={isError}
         isPending={isPending}
       />
-    </div>
+    </main>
   );
 }
