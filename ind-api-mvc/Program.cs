@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Options;
 using ind_api_mvc.Services;
 
-var builder = WebApplication.CreateBuilder(args);
+var builder = WebApplication.CreateBuilder(args); //trigger workflow 1
 
 builder.Services
 .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
