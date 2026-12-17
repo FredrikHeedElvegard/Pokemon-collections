@@ -39,7 +39,7 @@ builder.Services.AddDbContext<CollectionContext>(options =>
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("frontend", policy =>
-        policy.WithOrigins(builder.Configuration["FRONTEND_URL"], "http://localhost:5173")
+        policy.WithOrigins(builder.Configuration["FRONTEND_URL"], "http://localhost:5173", "https://wonderful-field-0679f2710.4.azurestaticapps.net/collection")
               .AllowAnyHeader()
               .AllowAnyMethod());
 });
