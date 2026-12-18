@@ -2,12 +2,14 @@ using System;
 using ind_api_mvc.Dtos;
 using ind_api_mvc.Models;
 using ind_api_mvc.Repositories;
+using Microsoft.EntityFrameworkCore;
 
 namespace ind_api_mvc.Services;
 
 public class CollectionsService
 {
     private readonly ICollectionRepository _repo;
+
     public CollectionsService(ICollectionRepository repo) => _repo = repo;
     public async Task<List<CollectedCardListItemAdmin>> GetAllCollectedCards()
     {
@@ -19,6 +21,16 @@ public class CollectionsService
                 list.Add(new CollectedCardListItemAdmin(collection.UserName, collectedCard.CardId, "?", collectedCard.Condition, collectedCard.Acquired));
         }
         return list;
+    }
+
+    public async Task<List<Collection>> GetAllCollectedCardsIsPublic()
+    {
+        var collections = await _repo
+        .GetContext().Collections
+        .Where(c => c.IsPublic == true)
+        .ToListAsync();
+
+        return collections;
     }
 
     public async Task<CollectedCard?> AddCollectedCard(string userId, CollectedCardPost post, TcgdexCard cardInfo)

@@ -71,4 +71,9 @@ public class Repo : ICollectionRepository
     {
         await _db.SaveChangesAsync();
     }
+
+    public CollectionContext GetContext()
+    {
+        return _db;
+    }
 }

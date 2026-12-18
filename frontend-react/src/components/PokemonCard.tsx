@@ -30,7 +30,7 @@ export const PokemonCard = ({ card }: { card: Card }) => {
       </div>
 
       <div className="mt-auto">
-        <AddCardForm cardId={card.id} collectionId={1} />
+        <AddCardForm cardId={card.id} />
       </div>
     </article>
   );

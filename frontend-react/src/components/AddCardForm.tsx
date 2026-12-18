@@ -4,9 +4,9 @@ import { toast } from "react-toastify";
 import { addCardToCollection } from "../api/addCardToCollection";
 import { useAuth, useUser } from "@clerk/react";
 
-type Props = { cardId: string; collectionId: number };
+type Props = { cardId: string };
 
-export const AddCardForm = ({ cardId, collectionId }: Props) => {
+export const AddCardForm = ({ cardId }: Props) => {
   const [condition, setCondition] = useState("Near Mint");
   const [acquired, setAcquired] = useState("");
   const { user, isSignedIn, isLoaded } = useUser();
@@ -25,7 +25,7 @@ export const AddCardForm = ({ cardId, collectionId }: Props) => {
     onSuccess: () => {
       toast.success("Card added!");
       queryClient.invalidateQueries({
-        queryKey: ["collection", collectionId],
+        queryKey: ["getCollection"],
       });
     },
   });

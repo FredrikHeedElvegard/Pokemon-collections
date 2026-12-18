@@ -5,6 +5,7 @@ namespace ind_api_mvc.Repositories;
 
 public interface ICollectionRepository
 {
+    CollectionContext GetContext();
     Task<Collection[]> GetAllCollectionsIncludeCollectedCards();
     Task<Collection?> GetCollectionIncludeEverything(string ownerId);
 
