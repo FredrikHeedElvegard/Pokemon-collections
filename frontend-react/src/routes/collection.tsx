@@ -5,6 +5,7 @@ import { toast } from "react-toastify";
 import type { CollectedCard as CollectedCardType } from "../types";
 import { useQuery } from "@tanstack/react-query";
 import { CollectedCard } from "../components/CollectedCard";
+import { PublicToggle } from "../components/PublicToggle";
 
 export const Route = createFileRoute("/collection")({
   component: Collection,
@@ -40,6 +41,7 @@ function Collection() {
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8">
+      <PublicToggle />
       <div className="mb-6 flex items-baseline justify-between">
         <h1>My collection</h1>
         <p className="text-muted">{data!.length} cards</p>

@@ -46,6 +46,19 @@ namespace ind_api_mvc.Controllers
             return collections.ToArray();
         }
 
+        [HttpPost("setpublic/{isPublicS}")]
+        [Authorize("from-our-app")]
+        public async Task<IActionResult> SetCollectionPublic(string isPublicS)
+        {
+            bool isPublic = isPublicS == "true" ? true : false;
+            var userId = User.FindFirstValue("sub");
+            if (userId == null)
+                return NotFound();
+            await _service.SetCollectionPublic(userId, isPublic);
+
+            return Created();
+        }
+
 
         [HttpPost]
         [Authorize("from-our-app")]

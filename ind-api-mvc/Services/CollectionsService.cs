@@ -23,6 +23,18 @@ public class CollectionsService
         return list;
     }
 
+    public async Task SetCollectionPublic(string userId, bool isPublic)
+    {
+        var collection = await _repo.GetContext().Collections
+            .FirstOrDefaultAsync(c => c.OwnerId == userId);
+
+        if (collection is null)
+            return;
+
+        collection.IsPublic = isPublic;
+        await _repo.GetContext().SaveChangesAsync();
+    }
+
     public async Task<List<Collection>> GetAllCollectedCardsIsPublic()
     {
         var collections = await _repo
