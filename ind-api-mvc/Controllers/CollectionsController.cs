@@ -37,6 +37,16 @@ namespace ind_api_mvc.Controllers
             .ToArray();
         }
 
+        [HttpGet]
+        [Authorize("from-our-app")]
+        public async Task<ActionResult<Collection[]>> GetCollections()
+        {
+            var collections = await _service.GetAllCollectedCardsIsPublic();
+
+            return collections.ToArray();
+        }
+
+
         [HttpPost]
         [Authorize("from-our-app")]
         public async Task<IActionResult> PostCard(CollectedCardPost post)
@@ -63,35 +73,7 @@ namespace ind_api_mvc.Controllers
         [Authorize("is-admin")]
         public IActionResult AdminOnly() => Ok(new { Message = "Admins only" });
 
-        [HttpDelete("{id}")]
-        public IActionResult Delete(string id)
-        {
-            /*  if (!int.TryParse(id, out int idNumber))
-                 return NotFound();
 
-             if (idNumber < 0 || idNumber >= repo.cards.Count)
-                 return NotFound();
-
-             repo.RemoveAt(idNumber);
-
-             return NoContent(); */
-            throw new NotImplementedException();
-        }
-
-        /*     [HttpPatch("{id}")]
-            public ActionResult<CollectedCardResponse> PatchCard(string id, PatchValues patchValues)
-            {
-                 if (!int.TryParse(id, out int idNumber))
-                     return NotFound();
-
-                 if (idNumber < 0 || idNumber >= repo.cards.Count)
-                     return NotFound();
-
-                 var updatedCard = repo.UpdateCard(idNumber, patchValues);
-
-                 return Ok(updatedCard);
-                throw new NotImplementedException();
-            } */
     }
 
 }
