@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CollectionRouteImport } from './routes/collection'
 import { Route as OtherscollectionsRouteImport } from './routes/otherscollections'
+import { Route as PubliccollectionUserNameRouteImport } from './routes/publiccollection.$userName'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +29,51 @@ const OtherscollectionsRoute = OtherscollectionsRouteImport.update({
   path: '/otherscollections',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PubliccollectionUserNameRoute =
+  PubliccollectionUserNameRouteImport.update({
+    id: '/publiccollection/$userName',
+    path: '/publiccollection/$userName',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/collection': typeof CollectionRoute
   '/otherscollections': typeof OtherscollectionsRoute
+  '/publiccollection/$userName': typeof PubliccollectionUserNameRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/collection': typeof CollectionRoute
   '/otherscollections': typeof OtherscollectionsRoute
+  '/publiccollection/$userName': typeof PubliccollectionUserNameRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/collection': typeof CollectionRoute
   '/otherscollections': typeof OtherscollectionsRoute
+  '/publiccollection/$userName': typeof PubliccollectionUserNameRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/collection' | '/otherscollections'
+  fullPaths:
+    '/' | '/collection' | '/otherscollections' | '/publiccollection/$userName'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/collection' | '/otherscollections'
-  id: '__root__' | '/' | '/collection' | '/otherscollections'
+  to: '/' | '/collection' | '/otherscollections' | '/publiccollection/$userName'
+  id:
+    | '__root__'
+    | '/'
+    | '/collection'
+    | '/otherscollections'
+    | '/publiccollection/$userName'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CollectionRoute: typeof CollectionRoute
   OtherscollectionsRoute: typeof OtherscollectionsRoute
+  PubliccollectionUserNameRoute: typeof PubliccollectionUserNameRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +99,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OtherscollectionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/publiccollection/$userName': {
+      id: '/publiccollection/$userName'
+      path: '/publiccollection/$userName'
+      fullPath: '/publiccollection/$userName'
+      preLoaderRoute: typeof PubliccollectionUserNameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +113,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CollectionRoute: CollectionRoute,
   OtherscollectionsRoute: OtherscollectionsRoute,
+  PubliccollectionUserNameRoute: PubliccollectionUserNameRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

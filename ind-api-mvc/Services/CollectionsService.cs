@@ -23,6 +23,8 @@ public class CollectionsService
         return list;
     }
 
+
+
     public async Task SetCollectionPublic(string userId, bool isPublic)
     {
         var collection = await _repo.GetContext().Collections
@@ -92,5 +94,13 @@ public class CollectionsService
         }
 
         return collection;
+    }
+
+    public async Task<Collection?> GetCollection(string userName)
+    {
+        return await _repo.GetContext().Collections
+            .Include(c => c.CollectedCards)
+                .ThenInclude(cc => cc.Card)
+            .FirstOrDefaultAsync(c => c.UserName == userName && c.IsPublic);
     }
 }

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "@clerk/react";
 import { getPublicCollections } from "../api/getPublicCollections";
@@ -9,6 +9,7 @@ export const Route = createFileRoute("/otherscollections")({
 
 function OthersCollections() {
   const { getToken } = useAuth();
+  const navigate = useNavigate();
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ["publicCollections"],
@@ -16,7 +17,7 @@ function OthersCollections() {
   });
 
   const handleClickUser = (userName: string) => {
-    console.log("Click user " + userName);
+    navigate({ to: "/publiccollection/$userName", params: { userName } });
   };
 
   return (

@@ -37,6 +37,23 @@ namespace ind_api_mvc.Controllers
             .ToArray();
         }
 
+        [HttpGet("publicCollection/{userName}")]
+        [Authorize("from-our-app")]
+        public async Task<ActionResult<CollectedCardListItem[]>> GetPublicCollection(string userName)
+        {
+            var userId = User.FindFirstValue("sub");
+            if (userId == null)
+                return NotFound();
+
+            var collection = await _service.GetCollection(userName);
+            if (collection == null)
+                return NotFound();
+
+            return collection.CollectedCards
+            .Select(c => new CollectedCardListItem(c.Card.Name, c.Card.ImgUrl, c.Card.SetId, c.Condition, c.Acquired))
+            .ToArray();
+        }
+
         [HttpGet]
         [Authorize("from-our-app")]
         public async Task<ActionResult<Collection[]>> GetCollections()
